@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Калькулятор ИМТ — расчет индекса массы тела онлайн</title>
+  <meta name="description" content="Онлайн калькулятор индекса массы тела (ИМТ) для взрослых и детей. Расчет нормы веса с учетом возраста, пола и роста. Полный отчет и рекомендации ВОЗ." />
+  <meta name="keywords" content="ИМТ калькулятор, индекс массы тела, норма веса, расчет ИМТ онлайн, идеальный вес" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Favicon для браузеров (ICO) -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <!-- PNG для стандартного браузера -->
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png"> <!-- маленькая иконка для вкладок -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png"> <!-- для более четких дисплеев -->
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png"> <!-- иногда для старых браузеров -->
+
+  <!-- SVG (масштабируемая, современная альтернатива) -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Apple touch icon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+  <!-- Android / Chrome Web App -->
+  <link rel="icon" sizes="192x192" href="android-chrome-192x192.png">
+  <link rel="icon" sizes="512x512" href="android-chrome-512x512.png">
+
+  <!-- Windows / Microsoft tile -->
+  <meta name="msapplication-TileColor" content="#4f7cff">
+  <meta name="msapplication-TileImage" content="mstile-150x150.png">
+  <meta name="theme-color" content="#4f7cff">
+</head>
+<body>
+
+<header>
+  <h1>Калькулятор индекса массы тела (ИМТ)</h1>
+  <p>
+    Рассчитайте индекс массы тела онлайн с учетом возраста и пола. Получите подробный отчет,
+    диапазон нормального веса и рекомендации согласно стандартам ВОЗ.
+  </p>
+</header>
+
+<main>
+
+  <section class="card">
+    <h2>Расчет ИМТ</h2>
+    <div class="calculator">
+      <div>
+        <label>Возраст (лет)
+          <input type="number" id="age" min="2" max="120" placeholder="Например, 30">
+        </label>
+      </div>
+      <div>
+        <label>Пол
+          <select id="gender">
+            <option value="male">Мужчина</option>
+            <option value="female">Женщина</option>
+          </select>
+        </label>
+      </div>
+      <div>
+        <label>Рост (см)
+          <input type="number" id="height" placeholder="Например, 172">
+        </label>
+      </div>
+      <div>
+        <label>Вес (кг)
+          <input type="number" id="weight" placeholder="Например, 68">
+        </label>
+      </div>
+      <button onclick="calculateBMI()">Рассчитать</button>
+    </div>
+
+    <div class="result" id="result">
+      <div id="quickSummary" class="quick-summary"></div>
+      <div id="detailedReport"></div>
+    </div>
+
+    <template id="quick-summary-template">
+      <div class="quick-summary-inner">
+        <div class="quick-icon"></div>
+        <div class="quick-text">
+          <div class="quick-title"></div>
+          <div class="quick-sub"></div>
+        </div>
+      </div>
+    </template>
+  </section>
+
+  <section class="card">
+    <h2>Что такое индекс массы тела</h2>
+    <p>
+      <strong>Индекс массы тела (ИМТ)</strong> — это показатель, который используется для оценки
+      соответствия массы тела росту человека. Он применяется в медицине и рекомендован
+      Всемирной организацией здравоохранения (ВОЗ) как скрининговый инструмент.
+    </p>
+    <p>
+      Формула ИМТ не учитывает напрямую возраст и пол, однако интерпретация результата
+      отличается для взрослых, детей, мужчин и женщин.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Классификация ИМТ для взрослых (ВОЗ)</h2>
+    <table>
+      <tr><th>ИМТ</th><th>Категория</th></tr>
+      <tr><td>менее 18.5</td><td>Дефицит массы тела</td></tr>
+      <tr><td>18.5 – 24.9</td><td>Норма</td></tr>
+      <tr><td>25.0 – 29.9</td><td>Избыточная масса тела</td></tr>
+      <tr><td>30.0 – 34.9</td><td>Ожирение I степени</td></tr>
+      <tr><td>35.0 – 39.9</td><td>Ожирение II степени</td></tr>
+      <tr><td>40 и более</td><td>Ожирение III степени</td></tr>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Калькулятор ИМТ. Информация носит справочный характер и не заменяет консультацию врача.
+</footer>
+
+<div id="toast" class="toast" aria-live="polite"></div>
+
+</body>
+</html>
+
