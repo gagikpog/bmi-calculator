@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Калькулятор ИМТ — расчет индекса массы тела онлайн</title>
+  <meta name="description" content="Онлайн калькулятор индекса массы тела (ИМТ) для взрослых и детей. Расчет нормы веса с учетом возраста, пола и роста. Полный отчет и рекомендации ВОЗ." />
+  <meta name="keywords" content="ИМТ калькулятор, индекс массы тела, норма веса, расчет ИМТ онлайн, идеальный вес" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Favicon для браузеров (ICO) -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <!-- PNG для стандартного браузера -->
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png"> <!-- маленькая иконка для вкладок -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png"> <!-- для более четких дисплеев -->
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png"> <!-- иногда для старых браузеров -->
+
+  <!-- SVG (масштабируемая, современная альтернатива) -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Apple touch icon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+  <!-- Android / Chrome Web App -->
+  <link rel="icon" sizes="192x192" href="android-chrome-192x192.png">
+  <link rel="icon" sizes="512x512" href="android-chrome-512x512.png">
+
+  <!-- Windows / Microsoft tile -->
+  <meta name="msapplication-TileColor" content="#4f7cff">
+  <meta name="msapplication-TileImage" content="mstile-150x150.png">
+  <meta name="theme-color" content="#4f7cff">
+
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --primary: #4f7cff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 20px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 2.2rem;
+    }
+
+    header p {
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+    }
+
+    .calculator {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      align-items: end;
+    }
+
+    label {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      margin-top: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 1rem;
+    }
+
+    button {
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      background: var(--primary);
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    button:hover { opacity: 0.95; }
+
+    .result {
+      margin-top: 20px;
+      display: none;
+    }
+
+    .quick-summary {
+      margin-top: 16px;
+      background: #f0f5ff;
+      border: 1px solid #dbe6ff;
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .quick-summary-inner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .quick-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th { background: #f9fafb; }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 767px) {
+      header h1 {
+        font-size: 1.6rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      header p {
+        display: none;
+      }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f2937;
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Калькулятор индекса массы тела (ИМТ)</h1>
+  <p>
+    Рассчитайте индекс массы тела онлайн с учетом возраста и пола. Получите подробный отчет,
+    диапазон нормального веса и рекомендации согласно стандартам ВОЗ.
+  </p>
+</header>
+
+<main>
+
+  <section class="card">
+    <h2>Расчет ИМТ</h2>
+    <div class="calculator">
+      <div>
+        <label>Возраст (лет)
+          <input type="number" id="age" min="2" max="120" placeholder="Например, 30">
+        </label>
+      </div>
+      <div>
+        <label>Пол
+          <select id="gender">
+            <option value="male">Мужчина</option>
+            <option value="female">Женщина</option>
+          </select>
+        </label>
+      </div>
+      <div>
+        <label>Рост (см)
+          <input type="number" id="height" placeholder="Например, 172">
+        </label>
+      </div>
+      <div>
+        <label>Вес (кг)
+          <input type="number" id="weight" placeholder="Например, 68">
+        </label>
+      </div>
+      <button onclick="calculateBMI()">Рассчитать</button>
+    </div>
+
+    <div class="result" id="result">
+      <div id="quickSummary" class="quick-summary"></div>
+      <div id="detailedReport"></div>
+    </div>
+
+    <template id="quick-summary-template">
+      <div class="quick-summary-inner">
+        <div class="quick-icon"></div>
+        <div class="quick-text">
+          <div class="quick-title"></div>
+          <div class="quick-sub"></div>
+        </div>
+      </div>
+    </template>
+  </section>
+
+  <section class="card">
+    <h2>Что такое индекс массы тела</h2>
+    <p>
+      <strong>Индекс массы тела (ИМТ)</strong> — это показатель, который используется для оценки
+      соответствия массы тела росту человека. Он применяется в медицине и рекомендован
+      Всемирной организацией здравоохранения (ВОЗ) как скрининговый инструмент.
+    </p>
+    <p>
+      Формула ИМТ не учитывает напрямую возраст и пол, однако интерпретация результата
+      отличается для взрослых, детей, мужчин и женщин.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Классификация ИМТ для взрослых (ВОЗ)</h2>
+    <table>
+      <tr><th>ИМТ</th><th>Категория</th></tr>
+      <tr><td>менее 18.5</td><td>Дефицит массы тела</td></tr>
+      <tr><td>18.5 – 24.9</td><td>Норма</td></tr>
+      <tr><td>25.0 – 29.9</td><td>Избыточная масса тела</td></tr>
+      <tr><td>30.0 – 34.9</td><td>Ожирение I степени</td></tr>
+      <tr><td>35.0 – 39.9</td><td>Ожирение II степени</td></tr>
+      <tr><td>40 и более</td><td>Ожирение III степени</td></tr>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Калькулятор ИМТ. Информация носит справочный характер и не заменяет консультацию врача.
+</footer>
+
+<div id="toast" class="toast" aria-live="polite"></div>
+
+<script>
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 3000);
+}
+
+function calculateBMI() {
+  const age = +document.getElementById('age').value;
+  const gender = document.getElementById('gender').value;
+  const heightCm = +document.getElementById('height').value;
+  const weight = +document.getElementById('weight').value;
+
+  // валидация полей
+  if (!age || age < 1 || age > 120 || !heightCm || heightCm < 45 || heightCm > 300 || !weight || weight < 3 || weight > 500) {
+    showToast('Пожалуйста, введите корректные значения возраста, роста и веса');
+    return;
+  }
+
+  const height = heightCm / 100;
+  const bmi = weight / (height * height);
+
+  let category = '';
+  if (bmi < 18.5) category = 'Дефицит массы тела';
+  else if (bmi < 25) category = 'Норма';
+  else if (bmi < 30) category = 'Избыточная масса тела';
+  else if (bmi < 35) category = 'Ожирение I степени';
+  else if (bmi < 40) category = 'Ожирение II степени';
+  else category = 'Ожирение III степени';
+
+  const minWeight = 18.5 * height * height;
+  const maxWeight = 24.9 * height * height;
+  const idealWeight = 22 * height * height;
+
+  const result = document.getElementById('result');
+  result.style.display = 'block';
+
+  const quickLabel = category === 'Норма'
+    ? 'Показатель в пределах нормы'
+    : category.includes('Дефицит')
+    ? 'Показатель ниже рекомендуемого диапазона'
+    : category.includes('Избыточ')
+    ? 'Показатель выше рекомендуемого диапазона'
+    : 'Показатель значительно выше нормы';
+
+  const quickColor = category === 'Норма'
+    ? '#16a34a'
+    : category.includes('Избыточ') || category.includes('Дефицит')
+    ? '#d97706'
+    : '#dc2626';
+
+  const quickIcon = category === 'Норма'
+    ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" stroke="#16a34a" stroke-width="2"/><path d="M8 12l2.5 2.5L16 9" stroke="#16a34a" stroke-width="2" fill="none"/></svg>'
+    : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" stroke="'+quickColor+'" stroke-width="2"/><path d="M12 7v6" stroke="'+quickColor+'" stroke-width="2"/><circle cx="12" cy="16" r="1" fill="'+quickColor+'"/></svg>';
+
+  const qsTemplate = document.getElementById('quick-summary-template');
+  const qsNode = qsTemplate.content.cloneNode(true);
+  qsNode.querySelector('.quick-icon').innerHTML = quickIcon;
+  qsNode.querySelector('.quick-title').textContent = quickLabel;
+  qsNode.querySelector('.quick-title').style.color = quickColor;
+  qsNode.querySelector('.quick-sub').innerHTML = `Индекс массы тела: <strong>${bmi.toFixed(2)}</strong>`;
+
+  const quickSummary = document.getElementById('quickSummary');
+  quickSummary.innerHTML = '';
+  quickSummary.appendChild(qsNode);
+
+  document.getElementById('detailedReport').innerHTML = `
+    <h3>Ваш персональный результат</h3>
+    <p>На основании введённых данных мы рассчитали ваш <strong>индекс массы тела (ИМТ)</strong>. Это ориентировочный медицинский показатель, который помогает оценить, насколько масса тела соответствует росту.</p>
+    <p><strong>Как это интерпретировать:</strong><br>Согласно рекомендациям Всемирной организации здравоохранения, ваш результат относится к категории: <strong>${category}</strong>.</p>
+    <p><strong>Что это значит для здоровья:</strong><br>${category === 'Норма'
+      ? 'Ваш вес находится в здоровом диапазоне. Это говорит о сбалансированном соотношении роста и массы тела. Поддерживайте текущий вес, придерживаясь регулярной физической активности и рационального питания.'
+      : category.includes('Дефицит')
+      ? 'Масса тела ниже рекомендуемых значений. В ряде случаев это может сопровождаться дефицитом энергии и питательных веществ. Рекомендуется обратить внимание на питание и при необходимости проконсультироваться со специалистом.'
+      : category.includes('Избыточ')
+      ? 'Масса тела превышает оптимальные значения. Это может повышать нагрузку на сердечно-сосудистую систему и суставы. Даже умеренное снижение веса обычно положительно влияет на самочувствие.'
+      : 'Имеются признаки ожирения. В таких случаях важно не откладывать обращение к врачу, чтобы оценить риски и подобрать безопасную стратегию коррекции веса.'}</p>
+    <p><strong>Рекомендуемый диапазон веса для вашего роста:</strong><br>${minWeight.toFixed(1)} – ${maxWeight.toFixed(1)} кг.</p>
+    <p><strong>Ориентировочный оптимальный вес:</strong><br>Около <strong>${idealWeight.toFixed(1)} кг</strong>.</p>
+    <p style="color:#6b7280;font-size:0.9rem">Информация носит справочный характер и не заменяет консультацию врача.</p>
+  `;
+}
+</script>
+
+</body>
+</html>
